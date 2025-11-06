@@ -1,0 +1,75 @@
+{
+  "designs": [
+    {
+      "id": "c320",
+      "name": "demo_name",
+      "description": "this is a microservice design",
+      "diagramUrl": "jakldjklasdsadjkshdklsadjklashdkjsadklsadjjkashdjkashduiksahdjklasfhjlskafjila",
+      "remark": "asm,fnjfhilasflkasklasdklasdnjkasdjksabn",
+      "disabledButton": false,
+      "result": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum."
+    },
+    {
+      "id": "dba0",
+      "name": "micro service 1",
+      "description": "micro service",
+      "diagramUrl": "https://github.com/",
+      "remark": "this is micro serice",
+      "disabledButton": true,
+      "result": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum."
+    },
+    {
+      "id": "bee3",
+      "name": "ads",
+      "description": "sdsa",
+      "diagramUrl": "",
+      "remark": "",
+      "disabledButton": true,
+      "diagramFile": {}
+    },
+    {
+      "id": "3d8b",
+      "name": "new",
+      "description": "new",
+      "file": "",
+      "disabledButton": true,
+      "diagramFile": {}
+    },
+    {
+      "id": "fcf9",
+      "name": "new design",
+      "description": "design",
+      "file": "",
+      "disabledButton": true,
+      "document": {}
+    },
+    {
+      "id": "27c4",
+      "name": "adasda",
+      "description": "adsada",
+      "disabledButton": true,
+      "document": {}
+    },
+    {
+      "id": "50b5",
+      "name": "a",
+      "description": "a",
+      "disabledButton": true,
+      "document": {}
+    },
+    {
+      "id": "e99d",
+      "name": "a",
+      "description": "a",
+      "document": {},
+      "disabledButton": true
+    },
+    {
+      "id": "8e17",
+      "name": "ac",
+      "description": "sfa",
+      "document": {},
+      "disabledButton": true
+    }
+  ]
+}
