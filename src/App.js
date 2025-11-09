@@ -5,14 +5,15 @@ import { useNavigate } from 'react-router-dom';
 function App() {
   const [designs, setDesigns] = useState([]);
   const [form, setForm] = useState({
-    name: "",
     description: "",
-    document: {},
+    document: "",
     disabledButton: true
   });
   const [responseMessage, setResponseMessage] = useState("");
 
-  const API_URL = "http://localhost:8080/designs";
+  const API_URL = "http://localhost:8080/api/v1";
+
+  const NOTIFICATION_API_URL = "http://localhost:3001/api/v1/results";
 
   const navigate = useNavigate();
 
@@ -20,27 +21,26 @@ function App() {
     fetchDesigns();
   }, []);
 
-  useEffect(() => {
-    const eventSource = new EventSource('http://localhost:3001/result');
-    eventSource.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      setDesigns(prevDesigns => 
-      prevDesigns.map(item => 
-        item.id === data.id 
-          ? { ...item, disabledButton: false }
-          : item
-        )
-      );
-      console.log(data);
-      console.log(designs);
-    };
-    return () => eventSource.close();
-  }, []);
+  // useEffect(() => {
+  //   const eventSource = new EventSource(NOTIFICATION_API_URL);
+  //   eventSource.onmessage = (event) => {
+  //     const data = JSON.parse(event.data);
+  //     setDesigns(prevDesigns => 
+  //     prevDesigns.map(item => 
+  //       item.id === data.id 
+  //         ? { ...item, disabledButton: false }
+  //         : item
+  //       )
+  //     );
+  //   };
+  //   return () => eventSource.close();
+  // }, []);
 
   const fetchDesigns = async () => {
     try {
-      const res = await axios.get(API_URL);
-      setDesigns(res.data);
+      const res = await axios.get(`${API_URL}/documents?page=0&size=10`);
+      console.log(res);
+      setDesigns(res.data.data.content);
     } catch (err) {
       console.error("Error fetching designs:", err);
     }
@@ -53,10 +53,12 @@ function App() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post(API_URL, form);
+      console.log(form);
+      const res = await axios.post(`${API_URL}/documents`, form);
+      console.log(res);
       setResponseMessage(`✅ Success: ${res.data.message || "Design added"}`);
       fetchDesigns();
-      setForm({ name: "", description: "", diagramUrl: "", remark: "" });
+      setForm({ description: "", document: ""});
     } catch (err) {
       setResponseMessage(`❌ Error: ${err.message}`);
     }
@@ -74,7 +76,7 @@ function App() {
 
   const openResult = async (itemId) => {
     try {
-      const res = await axios.get(`${API_URL}/${itemId}`);
+      const res = await axios.get(`${API_URL}/results/${itemId}`);
       const item = res.data;
       navigate(`/detail/${item.id}`, { state: { item } });
     } catch (err) {
@@ -89,14 +91,14 @@ function App() {
 
       {/* Create Form */}
       <form onSubmit={handleSubmit} className="space-y-3 mb-6">
+        
+        
         <input
-          type="text"
-          name="name"
-          placeholder="Design Name"
-          value={form.name}
-          onChange={handleChange}
-          className="border p-2 w-full"
-          required
+          type="file"
+          name="document"
+          accept=".pdf,application/pdf"
+          onChange={handleFileChange}
+          className="p-2 w-full"
         />
         <input
           type="text"
@@ -105,13 +107,6 @@ function App() {
           value={form.description}
           onChange={handleChange}
           className="border p-2 w-full"
-        />
-        <input
-          type="file"
-          name="document"
-          accept=".pdf,.git,application/pdf"
-          onChange={handleFileChange}
-          className="p-2 w-full"
         />
         <button
           type="submit"
